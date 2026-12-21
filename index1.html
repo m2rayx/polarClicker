@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLAR CLICKER</title>
+<style>
+body {
+  background: #10121a;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 30px 15px;
+}
+h1 { color: silver; }
+#coin {
+  font-size: 100px;
+  cursor: pointer;
+  user-select: none;
+  margin: 25px;
+}
+button {
+  background: #303544;
+  color: white;
+  border: 1px solid silver;
+  border-radius: 18px;
+  padding: 15px;
+  margin: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🐻‍❄️ POLAR CLICKER</h1>
+<h2>Монеты: <span id="coins">0</span></h2>
+<p>За клик: <span id="power">1</span></p>
+<p>В секунду: <span id="income">0</span></p>
+
+<div id="coin" onclick="tap()">🐻‍❄️</div>
+
+<button onclick="upgrade()">
+⚡ Улучшить клик
+</button>
+
+<button onclick="autoBuy()">
+🤖 Купить автокликер
+</button>
+
+<p>Цена клика: <span id="price">10</span></p>
+<p>Цена автокликера: <span id="autoPrice">50</span></p>
+
+<script>
+let s = JSON.parse(localStorage.getItem("polar") || "null")
+  || {coins:0, power:1, income:0, price:10, autoPrice:50};
+
+function update() {
+  for (const k of Object.keys(s)) {
+    document.getElementById(k).textContent = s[k];
+  }
+  localStorage.setItem("polar", JSON.stringify(s));
+}
+
+function tap() {
+  s.coins += s.power;
+  update();
+}
+
+function upgrade() {
+  if (s.coins >= s.price) {
+    s.coins -= s.price;
+    s.power++;
+    s.price += 10;
+    update();
+  }
+}
+
+function autoBuy() {
+  if (s.coins >= s.autoPrice) {
+    s.coins -= s.autoPrice;
+    s.income++;
+    s.autoPrice += 50;
+    update();
+  }
+}
+
+setInterval(() => {
+  s.coins += s.income;
+  update();
+}, 1000);
+
+update();
+</script>
+</body>
+</html>
